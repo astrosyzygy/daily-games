@@ -11,6 +11,14 @@
   ],
   "links": [
     {
+      "title": "Contrast Video Maker",
+      "blurb": "Make a 10-second \"what people picture vs what it actually is\" meme video with planet characters, effects and music, then record it and save it to your phone.",
+      "url": "tools/contrast-video-maker/",
+      "thumb": "assets/contrast-video-maker.jpg",
+      "badge": "NEW",
+      "cta": "Make a video"
+    },
+    {
       "title": "Live 3D Solar System",
       "blurb": "Every planet where it is right now, in real time. Plus space news, launches and tonight's sky.",
       "url": "https://astrosyzygy.github.io/live-solar-system/",

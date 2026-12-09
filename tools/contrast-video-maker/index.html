@@ -112,7 +112,7 @@
     <p>Type two topics. Pick a planet character, stack animated assets and effects, or hit Random Scene — it reshuffles the character, setting, assets, effects, colours and layout while <strong>keeping your exact topics</strong>.</p>
     <div class="specs" aria-label="Export specs">
       <span class="spec">4:3 · 1440 × 1080</span><span class="spec">60 fps canvas</span><span class="spec">~10 seconds</span>
-      <span class="spec">🎵 2 music tracks built in — or silent</span><span class="spec">🥁 Scenarios land on the bass</span><span class="spec">Hard cut at 3s — action from frame one</span><span class="spec">17 characters · 15 assets · 25 effects · 30 props</span><span class="spec">💨 Blow-Out Suck-Back text</span><span class="spec">Trait generator · rarity + locks</span><span class="spec">12 zodiac skies</span><span class="spec">💥 Text blows up everywhere</span><span class="spec">🎬 12 mini-scenarios · non-stop action</span>
+      <span class="spec">🎵 4 music tracks built in — or silent</span><span class="spec">🥁 Scenarios land on the bass</span><span class="spec">Hard cut at 3s — action from frame one</span><span class="spec">17 characters · 15 assets · 25 effects · 30 props</span><span class="spec">💨 Blow-Out Suck-Back text</span><span class="spec">Trait generator · rarity + locks</span><span class="spec">12 zodiac skies</span><span class="spec">💥 Text blows up everywhere</span><span class="spec">🎬 12 mini-scenarios · non-stop action</span>
     </div>
   </header>
 
@@ -238,7 +238,7 @@
 
       <div class="section">
         <h3>🥁 Bass sync</h3>
-        <p class="sub">Both tracks were scanned for bass hits ahead of time and the hit map is saved right in the page. With sync on, <strong>scenario beats start on the hits</strong> — the big drop gets a chaos beat — the label blow-up and Random's prop spawns snap to the nearest hit, and <strong>every hit punches the camera</strong> with a shockwave ring. Works in the preview and the export. No music (or sync off) = the old fixed schedule. Songs added later in TikTok can't sync — the page can't hear those.</p>
+        <p class="sub">Every track was scanned for bass hits ahead of time and the hit map is saved right in the page. With sync on, <strong>scenario beats start on the hits</strong> — the big drop gets a chaos beat — the label blow-up and Random's prop spawns snap to the nearest hit, and <strong>every hit punches the camera</strong> with a shockwave ring. Works in the preview and the export. No music (or sync off) = the old fixed schedule. Songs added later in TikTok can't sync — the page can't hear those.</p>
         <div class="chipgrid"><button class="chip fx" id="bassSyncBtn" type="button" aria-pressed="true">🥁 Bass sync: ON</button></div>
         <p class="scene-status" id="bassLine">—</p>
       </div>
@@ -386,7 +386,9 @@ var activeFx={};
 var TRACKS=[
 {id:'none',name:'🔇 No music',src:'',dur:0},
 {id:'blackhole',name:"🕳 Black Phonkin' Holes",src:'assets/black-phonkin-holes.mp3',dur:33},
-{id:'muse',name:'🎧 Space Phonk · Muse Cut',src:'assets/space-phonk-muse.mp3',dur:41}
+{id:'warp',name:'🚀 Warp Drive Phonk',src:'assets/warp-drive-phonk.mp3',dur:30},
+{id:'muse',name:'🎧 Space Phonk · Muse Cut',src:'assets/space-phonk-muse.mp3',dur:41},
+{id:'planet',name:'🪐 Planet Phonk',src:'assets/planet-phonk.mp3',dur:13}
 ];
 var trackId='blackhole';
 var audioEl=document.getElementById('trackAudio');
@@ -421,12 +423,15 @@ function ensureAudioGraph(){
    bass band (<160 Hz) and onset-detected. [timeMs, strength 0..1] inside the
    10-second cut the page actually plays. Black Phonkin' Holes and Space Phonk
    are the same audio in the first 10s (quiet build, drop at ~7.96s); the Muse
-   cut kicks from ~6.84s. No hits before ~6.8s in ANY track — the openings are
+   cut kicks from ~6.84s. Warp Drive Phonk and Planet Phonk hit from the
+   first seconds (maps added Dec 9). Black Phonkin' Holes and the Muse cut have no hits before ~6.8s — the openings are
    quiet, so early beats keep stock timing and every hit still punches. */
 var BASS_HITS={
  blackhole:[[7960,1],[8215,.41],[8465,.54],[8735,.54],[9085,.29],[9980,.93]],
  phonk:[[7960,1],[8215,.41],[8465,.54],[8735,.54],[9085,.29],[9980,.93]],
- muse:[[6840,.93],[7130,.62],[7440,1],[7730,.44],[8440,.94],[8730,.62],[9040,1],[9330,.44],[9850,.92]]
+ muse:[[6840,.93],[7130,.62],[7440,1],[7730,.44],[8440,.94],[8730,.62],[9040,1],[9330,.44],[9850,.92]],
+ warp:[[40,.6],[2550,.51],[3490,.53],[5790,.46],[6160,.48],[6750,.48],[7700,1],[8170,.68],[8650,.9],[9600,.83]],
+ planet:[[1700,.77],[2780,.58],[3420,.92],[4490,.7],[5130,.82],[6200,.49],[6850,1],[7920,.73],[8560,.8],[9640,.55]]
 };
 var bassSyncOn=true;
 var kickNow={k:0,age:999}, frozenNow=false, rewindingNow=false;

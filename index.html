@@ -22,6 +22,8 @@ h1{font-size:clamp(32px,9vw,62px);font-weight:900;letter-spacing:.05em;text-tran
 nav{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:18px 0 6px}
 nav a{color:var(--text);text-decoration:none;font-size:14px;font-weight:700;border:1px solid var(--line);background:rgba(13,10,28,.8);border-radius:999px;padding:8px 14px}
 nav a:hover{border-color:var(--cyan);color:var(--cyan)}
+nav a.on{border-color:var(--cyan);color:#05030c;background:var(--cyan)}
+.tab[hidden]{display:none}
 h2{margin:34px 0 4px;font-size:20px;letter-spacing:.12em;text-transform:uppercase}
 .sub{color:var(--mute);font-size:14px;margin-bottom:14px}
 .feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
@@ -52,16 +54,20 @@ footer{text-align:center;color:var(--mute);font-size:13px;margin-top:44px;line-h
  <svg class="alien" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 8C20 8 12 17 12 28c0 13 11 26 20 28 9-2 20-15 20-28C52 17 44 8 32 8z" fill="rgba(51,240,255,.12)" stroke="#33f0ff" stroke-width="3"/><ellipse cx="24" cy="30" rx="6" ry="8" transform="rotate(-25 24 30)" fill="#33f0ff"/><ellipse cx="40" cy="30" rx="6" ry="8" transform="rotate(25 40 30)" fill="#33f0ff"/></svg>
  <h1>Astrosyzygy</h1>
  <p class="tag">Free space games, a live 3D solar system and free guides. All in one place.</p>
- <nav><a href="#games">Games</a><a href="#explore">Explore</a></nav>
+ <nav><a href="#games" data-t="games" class="on">Games</a><a href="#explore" data-t="explore">Explore</a></nav>
 </header>
 
+<section class="tab" id="tab-games">
 <h2 id="games" style="color:var(--cyan);text-shadow:0 0 10px rgba(51,240,255,.5)">Games</h2>
 <p class="sub">Free to play in your browser. No downloads, works on your phone.</p>
 <div class="grid" id="g-games"><div class="empty">Loading games…</div></div>
+</section>
+<section class="tab" id="tab-explore" hidden>
 
 <h2 id="explore" style="color:var(--gold);text-shadow:0 0 10px rgba(255,200,61,.5)">Explore</h2>
 <p class="sub">More from Astrosyzygy.</p>
 <div class="feat" id="g-links"></div>
+</section>
 
 <footer>Astrosyzygy · new games added regularly</footer>
 </div>
@@ -71,6 +77,9 @@ function r(){w=c.width=innerWidth;h=c.height=innerHeight;s=[];for(let i=0;i<Math
 addEventListener('resize',r);r();
 (function f(){x.clearRect(0,0,w,h);for(const p of s){p.t+=.02;p.y+=p.z*.12;if(p.y>h)p.y=0;x.globalAlpha=.35+.65*Math.abs(Math.sin(p.t));x.fillStyle=p.z>1.4?'#ffc83d':p.z>1?'#33f0ff':'#fff';x.fillRect(p.x,p.y,p.z,p.z)}requestAnimationFrame(f)})()})();
 
+function showTab(t){if(t!=='explore')t='games';document.querySelectorAll('.tab').forEach(e=>e.hidden=e.id!=='tab-'+t);document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t))}
+document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();history.replaceState(null,'','#'+a.dataset.t);showTab(a.dataset.t);scrollTo(0,0)}));
+showTab(location.hash.slice(1));addEventListener('hashchange',()=>showTab(location.hash.slice(1)));
 const esc=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function fmt(d){if(!d)return'';const [y,m,dd]=d.split('-').map(Number);return new Date(y,m-1,dd).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}
 function gameCard(g,newest){
@@ -79,7 +88,7 @@ function gameCard(g,newest){
  return `<a class="card" href="${esc(href)}"${ext?' target="_blank" rel="noopener"':''}>
  <div class="thumb"><img loading="lazy" src="${esc(thumb)}" alt="${esc(g.title)} screenshot">${g.date===newest?'<span class="badge">NEW</span>':''}</div>
  <div class="body"><div class="title">${esc(g.title)}</div><div class="blurb">${esc(g.blurb)}</div>
- <div class="meta"><span>${esc(fmt(g.date))}${g.genre?' · '+esc(g.genre):''}</span><span class="maker" data-m="${esc(g.maker)}">by ${esc(g.maker)}</span></div>
+ <div class="meta"><span>${esc(fmt(g.date))}${g.genre?' · '+esc(g.genre):''}</span></div>
  <div class="go">Play</div></div></a>`}
 function linkCard(l){return `<a class="card" href="${esc(l.url)}">
  <div class="thumb"><img loading="lazy" src="${esc(l.thumb)}" alt="${esc(l.title)}">${l.badge?`<span class="badge ${l.badge==='LIVE'?'live':''}">${esc(l.badge)}</span>`:''}</div>

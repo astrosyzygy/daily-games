@@ -1,0 +1,30 @@
+{
+  "games": [
+    {
+      "id": "star-drift",
+      "title": "Star Drift",
+      "blurb": "Drag to fly, weapons auto-fire. Survive the waves and take down a boss every 5 waves.",
+      "genre": "Space shooter",
+      "maker": "PJ",
+      "date": "2026-12-08"
+    }
+  ],
+  "links": [
+    {
+      "title": "Live 3D Solar System",
+      "blurb": "Every planet where it is right now, in real time. Plus space news, launches and tonight's sky.",
+      "url": "https://astrosyzygy.github.io/live-solar-system/",
+      "thumb": "assets/solar-system.jpg",
+      "badge": "LIVE",
+      "cta": "Explore"
+    },
+    {
+      "title": "Free Ebooks & Guides",
+      "blurb": "Free recipe ebooks and guides: Christmas cookies, air fryer, meal prep, viral recipes and a New Year money reset.",
+      "url": "https://astrosyzygy.github.io/free-guides/",
+      "thumb": "assets/free-guides.jpg",
+      "badge": "FREE",
+      "cta": "Get the guides"
+    }
+  ]
+}

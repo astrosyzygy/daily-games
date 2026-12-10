@@ -6,10 +6,19 @@
       "blurb": "Drag to fly, weapons auto-fire. Survive the waves and take down a boss every 5 waves.",
       "genre": "Space shooter",
       "maker": "PJ",
-      "date": "2026-12-08"
+      "date": "2026-12-08",
+      "thumb": "assets/star-drift.jpg"
     }
   ],
   "links": [
+    {
+      "title": "Astrosyzygy VFX",
+      "blurb": "Type two topics, pick a planet and a zodiac sky, and get a 10-second cute-then-chaos space video synced to the beat. Record it and save it to your phone.",
+      "url": "tools/astrosyzygy-vfx/",
+      "thumb": "assets/astrosyzygy-vfx.jpg",
+      "badge": "NEW",
+      "cta": "Make a video"
+    },
     {
       "title": "Contrast Video Maker",
       "blurb": "Make a 10-second \"what people picture vs what it actually is\" meme video with planet characters, effects and music, then record it and save it to your phone.",

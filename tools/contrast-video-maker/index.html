@@ -104,6 +104,8 @@
   .export-btn{min-height:56px;font-size:18px}
   .hub-back{display:inline-block;margin-top:8px;color:var(--muted);font-size:13px}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4449763141838145"
+     crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="wrap">
@@ -112,7 +114,7 @@
     <p>Type two topics. Pick a planet character, stack animated assets and effects, or hit Random Scene — it reshuffles the character, setting, assets, effects, colours and layout while <strong>keeping your exact topics</strong>.</p>
     <div class="specs" aria-label="Export specs">
       <span class="spec">4:3 · 1440 × 1080</span><span class="spec">60 fps canvas</span><span class="spec">~10 seconds</span>
-      <span class="spec">🎵 4 music tracks built in — or silent</span><span class="spec">🥁 Scenarios land on the bass</span><span class="spec">Hard cut at 3s — action from frame one</span><span class="spec">17 characters · 15 assets · 25 effects · 30 props</span><span class="spec">💨 Blow-Out Suck-Back text</span><span class="spec">Trait generator · rarity + locks</span><span class="spec">12 zodiac skies</span><span class="spec">💥 Text blows up everywhere</span><span class="spec">🎬 12 mini-scenarios · non-stop action</span>
+      <span class="spec">🎵 6 music tracks built in — or silent</span><span class="spec">🥁 Scenarios land on the bass</span><span class="spec">Hard cut at 3s — action from frame one</span><span class="spec">17 characters · 15 assets · 25 effects · 30 props</span><span class="spec">💨 Blow-Out Suck-Back text</span><span class="spec">Trait generator · rarity + locks</span><span class="spec">12 zodiac skies</span><span class="spec">💥 Text blows up everywhere</span><span class="spec">🎬 12 mini-scenarios · non-stop action</span>
     </div>
   </header>
 
@@ -388,7 +390,9 @@ var TRACKS=[
 {id:'blackhole',name:"🕳 Black Phonkin' Holes",src:'assets/black-phonkin-holes.mp3',dur:33},
 {id:'warp',name:'🚀 Warp Drive Phonk',src:'assets/warp-drive-phonk.mp3',dur:30},
 {id:'muse',name:'🎧 Space Phonk · Muse Cut',src:'assets/space-phonk-muse.mp3',dur:41},
-{id:'planet',name:'🪐 Planet Phonk',src:'assets/planet-phonk.mp3',dur:13}
+{id:'planet',name:'🪐 Planet Phonk',src:'assets/planet-phonk.mp3',dur:13},
+{id:'nightmare',name:'🩸 Nightmare Riff',src:'assets/nightmare-riff.mp3',dur:30,off:3.002},
+{id:'nightmare2',name:'🩸 Nightmare Riff II',src:'assets/nightmare-riff-2.mp3',dur:30,off:0.878}
 ];
 var trackId='blackhole';
 var audioEl=document.getElementById('trackAudio');
@@ -398,7 +402,7 @@ function trackDef(){for(var i=0;i<TRACKS.length;i++)if(TRACKS[i].id===trackId)re
 function setTrack(id){trackId=id;var d=trackDef();
   if(d.src){if(audioEl.getAttribute('src')!==d.src){audioEl.src=d.src;audioEl.load();}}
   else{audioEl.pause();audioEl.removeAttribute('src');audioEl.load();}
-  var tl=document.getElementById('trackLine');if(tl)tl.textContent=d.src?('Track: '+d.name.replace(/^[^\w]+/,'')+' · '+d.dur+'s — the 10s cut plays from its start, in the preview and the export.'):'No music — silent export, add a sound in TikTok.';
+  var tl=document.getElementById('trackLine');if(tl)tl.textContent=d.src?('Track: '+d.name.replace(/^[^\w]+/,'')+' · '+d.dur+'s — the 10s cut plays '+(d.off?'from its drop':'from its start')+', in the preview and the export.'):'No music — silent export, add a sound in TikTok.';
   document.querySelectorAll('#trackChips .chip').forEach(function(ch){ch.setAttribute('aria-pressed',ch.getAttribute('data-id')===trackId?'true':'false');});
   if(typeof bassRefresh==='function')bassRefresh();
 }
@@ -406,7 +410,7 @@ function syncAudio(t){
   var d=trackDef();if(!d.src){if(!audioEl.paused)audioEl.pause();return;}
   if(exporting)return; /* the export handler drives the audio while recording */
   if(playing&&!scrubbing){
-    var desired=t/1000;
+    var desired=t/1000+(d.off||0);
     if(audioEl.paused){var nowMs=performance.now();if(nowMs-lastPlayTry>600){lastPlayTry=nowMs;var pr=audioEl.play();if(pr&&pr.catch)pr.catch(function(){});}}
     else if(Math.abs(audioEl.currentTime-desired)>0.45){try{audioEl.currentTime=desired;}catch(e){}}
   }else if(!audioEl.paused){audioEl.pause();}
@@ -431,6 +435,8 @@ var BASS_HITS={
  phonk:[[7960,1],[8215,.41],[8465,.54],[8735,.54],[9085,.29],[9980,.93]],
  muse:[[6840,.93],[7130,.62],[7440,1],[7730,.44],[8440,.94],[8730,.62],[9040,1],[9330,.44],[9850,.92]],
  warp:[[40,.6],[2550,.51],[3490,.53],[5790,.46],[6160,.48],[6750,.48],[7700,1],[8170,.68],[8650,.9],[9600,.83]],
+ nightmare:[[481,0.36],[829,0.4],[1398,0.41],[3000,1],[3244,0.85],[3836,0.73],[4533,0.61],[5090,0.5],[5810,0.8],[6216,0.55],[6680,0.53],[6936,0.36],[7563,0.52],[7969,0.6],[8352,0.43],[8898,0.67],[9246,0.47],[9711,0.47]],
+ nightmare2:[[167,0.37],[864,0.38],[1502,0.43],[2245,0.59],[2710,0.5],[3000,1],[4103,0.55],[4672,0.58],[5009,0.54],[5368,0.66],[5635,0.7],[5937,0.49],[6204,0.55],[6587,0.62],[6855,0.63],[7435,0.48],[7783,0.6],[8248,0.53],[9084,0.63],[9327,0.77],[9757,0.51]],
  planet:[[1700,.77],[2780,.58],[3420,.92],[4490,.7],[5130,.82],[6200,.49],[6850,1],[7920,.73],[8560,.8],[9640,.55]]
 };
 var bassSyncOn=true;
@@ -1333,14 +1339,14 @@ exportBtn.addEventListener('click',function(){
   var isMp4=mime.indexOf('mp4')!==-1,ext=isMp4?'mp4':'webm';exporting=true;exportBtn.disabled=true;downloadLink.style.display='none';exportBar.style.display='block';exportFill.style.width='0%';exportStatus.textContent='Recording… keep this tab on screen. Tap Stop to end early.';
   var useAudio=false,trackName='';
   if(trackId!=='none'&&ensureAudioGraph()){
-    try{audioCtx.resume();audioEl.currentTime=0;var apr=audioEl.play();if(apr&&apr.catch)apr.catch(function(){});useAudio=true;trackName=trackDef().name.replace(/^[^\w]+/,'');}catch(e){useAudio=false;}
+    try{audioCtx.resume();audioEl.currentTime=(trackDef().off||0);var apr=audioEl.play();if(apr&&apr.catch)apr.catch(function(){});useAudio=true;trackName=trackDef().name.replace(/^[^\w]+/,'');}catch(e){useAudio=false;}
   }
   var canvasStream=canvas.captureStream(60),stream=canvasStream;
   if(useAudio){stream=new MediaStream();canvasStream.getVideoTracks().forEach(function(tr){stream.addTrack(tr);});audioDest.stream.getAudioTracks().forEach(function(tr){stream.addTrack(tr);});}
   var chunks=[],rec;try{rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:12000000});}catch(e){try{rec=new MediaRecorder(stream);mime=rec.mimeType||mime;isMp4=mime.indexOf('mp4')!==-1;ext=isMp4?'mp4':'webm';}catch(e2){exporting=false;exportBtn.disabled=false;exportStatus.textContent='Recording failed to start in this browser. Try Chrome.';return;}}
   var recRow=document.getElementById('recRow'),recTimer=document.getElementById('recTimer'),recStop=document.getElementById('recStop');recRow.style.display='flex';var stopped=false;recStop.onclick=function(){if(stopped)return;stopped=true;try{rec.stop();}catch(e){}};
   rec.ondataavailable=function(ev){if(ev.data&&ev.data.size)chunks.push(ev.data);};
-  rec.onstop=function(){exporting=false;window.__exportT=0;exportBtn.disabled=false;exportFill.style.width='100%';if(useAudio){audioEl.pause();try{audioEl.currentTime=0;}catch(e){}}var blob=new Blob(chunks,{type:mime.split(';')[0]});var url=URL.createObjectURL(blob);var d0=new Date(),pz=function(n){return(n<10?'0':'')+n;};var name='contrast-video-'+d0.getFullYear()+pz(d0.getMonth()+1)+pz(d0.getDate())+'-'+pz(d0.getHours())+pz(d0.getMinutes())+pz(d0.getSeconds())+'.'+ext;recRow.style.display='none';window.__lastRec={size:blob.size,type:blob.type,name:name};downloadLink.href=url;downloadLink.download=name;downloadLink.textContent='Download the recording again ('+ext.toUpperCase()+')';downloadLink.style.display='inline-block';var a2=document.createElement('a');a2.href=url;a2.download=name;document.body.appendChild(a2);a2.click();a2.remove();exportStatus.textContent='Done — saved as '+name+' (1440×1080, '+(Math.round(Math.min(performance.now()-recStart,DUR)/100)/10)+'s'+(useAudio?', with '+trackName+' baked in':', silent')+').'+(isMp4?'':' Your browser records WebM (MP4 needs Chrome on Android or Safari). Most apps take WebM; if one doesn\'t, run it through any free MP4 converter.');playing=true;playBtn.textContent='❚❚ Pause';startStamp=performance.now();};
+  rec.onstop=function(){exporting=false;window.__exportT=0;exportBtn.disabled=false;exportFill.style.width='100%';if(useAudio){audioEl.pause();try{audioEl.currentTime=(trackDef().off||0);}catch(e){}}var blob=new Blob(chunks,{type:mime.split(';')[0]});var url=URL.createObjectURL(blob);var d0=new Date(),pz=function(n){return(n<10?'0':'')+n;};var name='contrast-video-'+d0.getFullYear()+pz(d0.getMonth()+1)+pz(d0.getDate())+'-'+pz(d0.getHours())+pz(d0.getMinutes())+pz(d0.getSeconds())+'.'+ext;recRow.style.display='none';window.__lastRec={size:blob.size,type:blob.type,name:name};downloadLink.href=url;downloadLink.download=name;downloadLink.textContent='Download the recording again ('+ext.toUpperCase()+')';downloadLink.style.display='inline-block';var a2=document.createElement('a');a2.href=url;a2.download=name;document.body.appendChild(a2);a2.click();a2.remove();exportStatus.textContent='Done — saved as '+name+' (1440×1080, '+(Math.round(Math.min(performance.now()-recStart,DUR)/100)/10)+'s'+(useAudio?', with '+trackName+' baked in':', silent')+').'+(isMp4?'':' Your browser records WebM (MP4 needs Chrome on Android or Safari). Most apps take WebM; if one doesn\'t, run it through any free MP4 converter.');playing=true;playBtn.textContent='❚❚ Pause';startStamp=performance.now();};
   var recStart=performance.now();window.__exportT=0;rec.start(250);
   (function tick(){if(stopped)return;var el=performance.now()-recStart;window.__exportT=Math.min(el,DUR);exportFill.style.width=Math.round((el/DUR)*100)+'%';recTimer.textContent=(Math.min(el,DUR)/1000).toFixed(1)+'s / '+(DUR/1000).toFixed(1)+'s';if(el<DUR+120){requestAnimationFrame(tick);}else{stopped=true;try{rec.stop();}catch(e){}}})();
 });

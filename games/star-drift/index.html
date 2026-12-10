@@ -121,6 +121,14 @@ label.btn{display:flex;align-items:center;justify-content:center}
 .stats div{text-align:center}.stats small{display:block;color:var(--dim);font-size:12px;letter-spacing:.1em}
 .stats b{font:700 20px Orbitron,sans-serif}
 .newbest{color:var(--gold);font:900 15px Orbitron,sans-serif;text-align:center;letter-spacing:.2em;animation:pulse 1.2s infinite;text-shadow:0 0 12px var(--gold)}
+/* what's new (update screen) */
+#wn{position:fixed;inset:0;z-index:25;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(5,6,15,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#wn .card{width:100%;max-width:380px;display:flex;flex-direction:column;gap:12px}
+#wn .ver{font:900 12px Orbitron,sans-serif;letter-spacing:.24em;color:var(--c2);text-align:center}
+#wn ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+#wn li{background:rgba(79,216,255,.06);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.35}
+#wn li b{color:var(--c1);display:block;font:700 13px Orbitron,sans-serif;letter-spacing:.08em;margin-bottom:3px}
+.verTag{color:var(--dim);font:600 11px Orbitron,sans-serif;letter-spacing:.18em;text-align:center}
 /* chat */
 .chat{position:fixed;left:0;right:0;bottom:0;z-index:20;height:min(70vh,560px);background:rgba(8,11,28,.97);border-top:1px solid var(--line);border-radius:20px 20px 0 0;display:flex;flex-direction:column;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -10px 40px rgba(0,0,0,.6);animation:up .22s ease-out}
 @keyframes up{from{transform:translateY(100%)}}
@@ -162,7 +170,9 @@ label.btn{display:flex;align-items:center;justify-content:center}
     <button class="btn primary" id="playBtn">Launch</button>
     <div class="row"><button class="btn" data-go="hangar">Hangar</button><button class="btn" data-go="board">Leaders</button></div>
     <div class="row"><button class="btn" data-go="profile">Pilot</button><button class="btn" id="chatBtn">Chat<span class="badge hidden" id="chatBadge">0</span></button></div>
+    <button class="btn" id="wnBtn">What's New</button>
     <p class="tip">Drag anywhere to fly · weapons auto-fire · boss every 5 waves</p>
+    <p class="verTag" id="verTag"></p>
   </div>
 </section>
 
@@ -956,5 +966,45 @@ show('menu');
 requestAnimationFrame(loop);
 initOnline();
 </script>
+<!-- WHAT'S NEW -->
+<div id="wn" class="hidden" role="dialog" aria-modal="true" aria-label="What's new">
+  <div class="card">
+    <h2>WHAT'S NEW</h2>
+    <div class="ver" id="wnVer"></div>
+    <ul id="wnList"></ul>
+    <button class="btn primary" id="wnClose">Let's Fly</button>
+  </div>
+</div>
+<script>
+/* ===== GAME VERSION + UPDATE NOTES: edit here for every update ===== */
+const GAME_VERSION = '1.1';
+const UPDATE_NOTES = [
+  { v: '1.1', title: 'Update 1.1 · Jukebox', items: [
+    ['JUKEBOX', 'Tap the music button bottom-left to play phonk while you fly.'],
+    ['NEW TRACKS', 'Warp Drive Phonk, Nightmare Riff and Nightmare Riff II.'],
+    ['CONTROLS', 'Play, skip, shuffle, loop, volume and mute. Your pick is remembered.']
+  ]}
+];
+(function () {
+  const W = document.getElementById('wn'), KEY = 'stardrift_seen_version';
+  function open() {
+    const u = UPDATE_NOTES[0];
+    document.getElementById('wnVer').textContent = u.title;
+    const L = document.getElementById('wnList'); L.innerHTML = '';
+    u.items.forEach(([t, d]) => { const li = document.createElement('li'); const b = document.createElement('b'); b.textContent = t; li.appendChild(b); li.appendChild(document.createTextNode(d)); L.appendChild(li); });
+    W.classList.remove('hidden');
+  }
+  function close() { W.classList.add('hidden'); try { localStorage.setItem(KEY, GAME_VERSION); } catch (e) {} }
+  document.getElementById('wnClose').onclick = close;
+  W.addEventListener('click', e => { if (e.target === W) close(); });
+  document.getElementById('wnBtn').onclick = open;
+  document.getElementById('verTag').textContent = 'v' + GAME_VERSION;
+  let seen = null; try { seen = localStorage.getItem(KEY); } catch (e) {}
+  if (seen !== GAME_VERSION) open();
+  /* music dips under big hits */
+  try { ['boom', 'hurt'].forEach(k => { const f = sfx[k]; sfx[k] = function () { if (window.Jukebox) Jukebox.duck(k === 'hurt' ? 450 : 300); return f.apply(this, arguments); }; }); } catch (e) {}
+})();
+</script>
+<script src="jukebox.js" data-hide-when="#chat:not(.hidden), #wn:not(.hidden)"></script>
 </body>
 </html>

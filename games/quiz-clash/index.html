@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-L5TFMZWP5V"></script><script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-L5TFMZWP5V');</script>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MQ4V56HJ');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05030f">
+<title>Quiz Clash | 1v1 Live Trivia</title>
+<meta name="description" content="Quiz Clash: tap Join Match, get paired with a random player and battle 10 questions of music, space, science, history and celebrity trivia.">
+<link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="oxanium.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQ4V56HJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<canvas id="stars" aria-hidden="true"></canvas>
+<div class="nebula" aria-hidden="true"><i class="n1"></i><i class="n2"></i><i class="n3"></i></div>
+
+<button id="mute" class="iconbtn" aria-label="Sound on/off"></button>
+
+<main id="app">
+
+  <!-- HOME -->
+  <section id="s-home" class="screen on">
+    <div class="logo">
+      <div class="logo-kicker">1V1 LIVE TRIVIA</div>
+      <h1 class="title"><span>QUIZ</span><span>CLASH</span></h1>
+      <div class="logo-sub">10 questions · most right wins · fastest breaks ties</div>
+    </div>
+    <div class="cats" id="homeCats"></div>
+    <div class="card glass home-card">
+      <label for="name" class="lbl">Your name</label>
+      <input id="name" maxlength="14" autocomplete="nickname" spellcheck="false" placeholder="Enter a name">
+      <button id="join" class="btn primary big"><span>JOIN MATCH</span></button>
+      <div id="netNote" class="note"></div>
+    </div>
+  </section>
+
+  <!-- SEARCH -->
+  <section id="s-search" class="screen">
+    <div class="radar">
+      <i class="ring r1"></i><i class="ring r2"></i><i class="ring r3"></i>
+      <i class="sweep"></i>
+      <div class="radar-core" id="radarName"></div>
+    </div>
+    <h2 class="h2">Finding an opponent<span class="dots"><i>.</i><i>.</i><i>.</i></span></h2>
+    <div class="search-time" id="searchTime">0:00</div>
+    <div class="note" id="searchNote">Searching the queue for another player</div>
+    <div class="row">
+      <button id="playBot" class="btn ghost">Play a bot</button>
+      <button id="cancelSearch" class="btn ghost">Cancel</button>
+    </div>
+  </section>
+
+  <!-- VS -->
+  <section id="s-vs" class="screen">
+    <div class="vs-wrap">
+      <div class="vs-card me" id="vsMe"><div class="av"></div><div class="vs-name"></div><div class="vs-tag">YOU</div></div>
+      <div class="vs-mid"><span>VS</span></div>
+      <div class="vs-card opp" id="vsOpp"><div class="av"></div><div class="vs-name"></div><div class="vs-tag"></div></div>
+    </div>
+    <div class="vs-foot">Most right wins · Speed breaks ties</div>
+  </section>
+
+  <!-- GAME -->
+  <section id="s-game" class="screen">
+    <header class="hud">
+      <div class="pl me"><div class="pl-name" id="hMeName"></div><div class="pl-score"><b id="hMeScore">0</b><small>/10</small></div><div class="pips" id="hMePips"></div></div>
+      <div class="timer" id="timer">
+        <svg viewBox="0 0 100 100"><circle class="tr-bg" cx="50" cy="50" r="44"/><circle class="tr" id="timerRing" cx="50" cy="50" r="44"/></svg>
+        <div class="tnum" id="timerNum">10</div>
+      </div>
+      <div class="pl opp"><div class="pl-name" id="hOppName"></div><div class="pl-score"><b id="hOppScore">0</b><small>/10</small></div><div class="pips" id="hOppPips"></div><div class="answered" id="oppAnswered">ANSWERED</div></div>
+    </header>
+
+    <div class="stage">
+      <div class="qnum" id="qNum">QUESTION 1 / 10</div>
+      <div class="badge-reel" id="reel"><div class="reel-track" id="reelTrack"></div></div>
+      <div class="qcard glass" id="qCard">
+        <div class="qtext" id="qText"></div>
+      </div>
+      <div class="answers" id="answers"></div>
+      <div class="round-msg" id="roundMsg"></div>
+    </div>
+  </section>
+
+  <!-- RESULT -->
+  <section id="s-result" class="screen">
+    <div class="res-head"><div class="res-kicker" id="resKicker"></div><h2 class="res-title" id="resTitle"></h2><div class="res-why" id="resWhy"></div></div>
+    <div class="res-cards">
+      <div class="res-card me" id="rMe"></div>
+      <div class="res-card opp" id="rOpp"></div>
+    </div>
+    <div class="res-breakdown glass" id="rBreak"></div>
+    <div class="row col">
+      <button id="rematch" class="btn primary big"><span>REMATCH</span></button>
+      <button id="newMatch" class="btn ghost big">New Match</button>
+      <div class="note" id="rematchNote"></div>
+    </div>
+  </section>
+
+</main>
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="toast" role="status"></div>
+<footer class="credit">Music: Porsche by @gomey (Suno)</footer>
+
+<script src="db.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

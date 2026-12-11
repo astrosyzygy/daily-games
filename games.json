@@ -1,6 +1,15 @@
 {
  "games": [
   {
+   "id": "quiz-clash",
+   "title": "Quiz Clash",
+   "blurb": "1v1 live trivia. Get matched with a random player, answer 10 questions across music, space, science, history and celebrities. Most right wins, fastest breaks ties.",
+   "genre": "Trivia duel",
+   "maker": "PJ",
+   "date": "2026-12-11",
+   "thumb": "assets/quiz-clash.jpg"
+  },
+  {
    "id": "star-drift",
    "title": "Star Drift",
    "blurb": "Drag to fly, weapons auto-fire. Survive the waves and take down a boss every 5 waves.",

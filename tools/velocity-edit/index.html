@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en"><head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-MQ4V56HJ');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#05030c">
+<meta name="description" content="Free velocity edit maker: upload a clip and a song, it finds the beats and adds speed ramps, zoom punches, shake and flashes on every hit. Record it and save it to your phone. Nothing leaves your device.">
+<title>Velocity Edit Maker | Astrosyzygy</title>
+<style>
+:root{--bg:#05030c;--panel:#0d0a1c;--panel2:#151030;--line:#2e2150;--cyan:#33f0ff;--mag:#ff3df2;--gold:#ffc83d;--text:#ece8ff;--mute:#9a92c4;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{margin:0;overflow-x:hidden;max-width:100%}
+body{background:radial-gradient(ellipse at 50% -10%,#1d0b3d 0%,transparent 60%),var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;padding:14px max(14px,env(safe-area-inset-right)) 40px max(14px,env(safe-area-inset-left))}
+.wrap{max-width:820px;margin:0 auto;display:grid;gap:14px;min-width:0}
+a{color:var(--cyan)}
+.back{font-size:13px;text-decoration:none;color:var(--mute)}
+h1{margin:4px 0 0;font-size:clamp(28px,8vw,44px);line-height:1.02;font-weight:900;letter-spacing:.03em;text-transform:uppercase;background:linear-gradient(90deg,var(--cyan),var(--mag) 60%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{margin:6px 0 0;color:var(--mute)}
+section{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px;min-width:0}
+h2{margin:0 0 10px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.stageBox{display:flex;justify-content:center;background:#000;border-radius:14px;border:1px solid var(--line);overflow:hidden}
+canvas#out{display:block;max-width:100%;max-height:62vh;width:auto;height:auto;background:#000}
+#tl{width:100%;height:46px;display:block;margin-top:10px;border-radius:8px;background:var(--panel2);touch-action:none;cursor:pointer}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:0 14px;min-height:46px;font-weight:700;cursor:pointer;min-width:0}
+button:active{transform:translateY(1px)}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button.go{background:var(--cyan);color:#021417;border-color:var(--cyan)}
+button.rec{background:var(--mag);color:#fff;border-color:var(--mag)}
+button.recording{animation:blink 1s infinite}@keyframes blink{50%{opacity:.55}}
+button:disabled{opacity:.45;cursor:not-allowed}
+.file{position:relative;display:flex;align-items:center;gap:10px;background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:10px 12px;min-height:56px;min-width:0}
+.file input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
+.file b{display:block;font-size:14px}.file span{display:block;font-size:12.5px;color:var(--mute);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.file .ic{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:900;color:#021417;background:var(--cyan)}
+.file .ic.m{background:var(--mag);color:#fff}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+.sl{display:grid;gap:2px;min-width:0}
+.sl label{display:flex;justify-content:space-between;font-size:13px;color:var(--mute)}
+.sl label output{color:var(--text);font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--mag);height:34px;margin:0}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:40px;font-size:13px;padding:0 12px;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--gold);color:#1a1200;border-color:var(--gold)}
+#status{font-size:13.5px;color:var(--mute);min-height:20px;margin-top:8px}
+#info{font-size:12.5px;color:var(--mute);font-variant-numeric:tabular-nums}
+video.result{width:100%;max-height:60vh;border-radius:12px;border:1px solid var(--line);background:#000;margin-top:10px}
+.dl{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 16px;border-radius:12px;background:var(--gold);color:#1a1200;font-weight:800;text-decoration:none;margin-top:10px}
+.note{font-size:12.5px;color:var(--mute);text-align:center}
+#hiddenVid{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4449763141838145" crossorigin="anonymous"></script>
+</head><body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MQ4V56HJ"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap">
+<header>
+<a class="back" href="../../">&larr; Astrosyzygy hub</a>
+<h1>Velocity Edit Maker</h1>
+<p class="sub">Drop in a clip and a song. It finds the beats and hits each one with speed ramps, zoom punches, shake and flashes. Record it and save it to your phone. Your files never leave your device.</p>
+</header>
+
+<section>
+<h2>1 &middot; Your files</h2>
+<div class="grid2">
+<div class="file"><div class="ic">&#9654;</div><div style="min-width:0"><b>Video clip</b><span id="vName">Tap to pick a clip (optional: demo planet if empty)</span></div><input id="vFile" type="file" accept="video/*" aria-label="Pick a video clip"></div>
+<div class="file"><div class="ic m">&#9835;</div><div style="min-width:0"><b>Song</b><span id="aName">Tap to pick a song (or use the clip's own sound)</span></div><input id="aFile" type="file" accept="audio/*,video/*" aria-label="Pick a song"></div>
+</div>
+<div class="row" style="margin-top:10px"><button id="sampleBtn">Use sample beat (Warp Drive Phonk)</button><button id="clipAudioBtn">Use the clip's own sound</button></div>
+<div id="status">Pick a clip and a song to start.</div>
+</section>
+
+<section>
+<div class="stageBox"><canvas id="out" width="720" height="1280"></canvas></div>
+<canvas id="tl" aria-label="Song timeline: tap to choose where the edit starts"></canvas>
+<div class="row" style="margin-top:10px">
+<button id="playBtn" class="go" disabled>Play preview</button>
+<button id="recBtn" class="rec" disabled>Record video</button>
+<span id="info"></span>
+</div>
+<p class="note">Tap the timeline to pick where the edit starts, e.g. right before the drop. Pink lines are detected beats.</p>
+<div id="result"></div>
+</section>
+
+<section>
+<h2>2 &middot; Format</h2>
+<div class="grid2">
+<div><div class="sl"><label>Shape</label></div><div class="seg" id="aspSeg"><button data-v="9:16" aria-pressed="true">9:16 TikTok</button><button data-v="1:1" aria-pressed="false">1:1</button><button data-v="16:9" aria-pressed="false">16:9</button></div></div>
+<div><div class="sl"><label>Length</label></div><div class="seg" id="lenSeg"><button data-v="8" aria-pressed="false">8s</button><button data-v="15" aria-pressed="true">15s</button><button data-v="30" aria-pressed="false">30s</button><button data-v="0" aria-pressed="false">Full song</button></div></div>
+<div><div class="sl"><label>Quality</label></div><div class="seg" id="resSeg"><button data-v="720" aria-pressed="true">720p (smooth)</button><button data-v="1080" aria-pressed="false">1080p</button></div></div>
+<div><div class="sl"><label>Ramp on</label></div><div class="seg" id="everySeg"><button data-v="1" aria-pressed="false">Every beat</button><button data-v="2" aria-pressed="true">Every 2nd</button><button data-v="4" aria-pressed="false">Every 4th</button></div></div>
+</div>
+</section>
+
+<section>
+<h2>3 &middot; Effects</h2>
+<div class="grid2">
+<div class="sl"><label for="sens">Beat sensitivity <output id="sensO"></output></label><input id="sens" type="range" min="0" max="100" value="55"></div>
+<div class="sl"><label for="ramp">Speed ramp <output id="rampO"></output></label><input id="ramp" type="range" min="0" max="100" value="70"></div>
+<div class="sl"><label for="zoom">Zoom punch <output id="zoomO"></output></label><input id="zoom" type="range" min="0" max="100" value="60"></div>
+<div class="sl"><label for="shake">Shake <output id="shakeO"></output></label><input id="shake" type="range" min="0" max="100" value="45"></div>
+<div class="sl"><label for="flash">Flash (big hits) <output id="flashO"></output></label><input id="flash" type="range" min="0" max="100" value="35"></div>
+<div class="sl"><label for="trail">Motion trail <output id="trailO"></output></label><input id="trail" type="range" min="0" max="100" value="40"></div>
+<div class="sl"><label for="split">Colour split <output id="splitO"></output></label><input id="split" type="range" min="0" max="100" value="30"></div>
+<div class="sl"><label for="grade">Look</label><select id="grade"><option value="none">Natural</option><option value="contrast(1.15) saturate(1.25)" selected>Punchy</option><option value="contrast(1.2) saturate(1.1) hue-rotate(-8deg)">Cold</option><option value="contrast(1.25) saturate(0) brightness(1.05)">Black &amp; white</option><option value="contrast(1.1) saturate(1.5) hue-rotate(12deg)">Warm neon</option></select></div>
+</div>
+</section>
+<p class="note">Works best in Chrome on Android. Exports MP4 where your browser supports it, otherwise WebM (CapCut and TikTok take both).</p>
+</div>
+<video id="hiddenVid" muted playsinline loop preload="auto"></video>
+
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const out=$('out'),ctx=out.getContext('2d',{alpha:false});
+const tl=$('tl'),tctx=tl.getContext('2d');
+const vid=$('hiddenVid');
+const S={asp:'9:16',len:15,res:720,every:2,vReady:false,buf:null,env:null,hop:0.01,beats:[],strong:[],start:0,playing:false,recording:false,t0:0,src:null,ac:null,dest:null,raf:0,lastRate:1,prevRateSet:0,demo:true,seed:1};
+const ui=['sens','ramp','zoom','shake','flash','trail','split'];
+const val=k=>+$(k).value/100;
+ui.forEach(k=>{const o=$(k+'O');const f=()=>{o.textContent=$(k).value;if(k==='sens')pickBeats();};$(k).addEventListener('input',f);o.textContent=$(k).value;});
+function seg(id,key,cb){const el=$(id);el.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...el.children].forEach(x=>x.setAttribute('aria-pressed',x===b));const v=b.dataset.v;S[key]=isNaN(+v)?v:+v;cb&&cb();});}
+seg('aspSeg','asp',sizeCanvas);seg('lenSeg','len',drawTL);seg('resSeg','res',sizeCanvas);seg('everySeg','every');
+const status=m=>{$('status').textContent=m;};
+function sizeCanvas(){const s=S.res;let w,h;if(S.asp==='9:16'){w=s;h=Math.round(s*16/9);}else if(S.asp==='1:1'){w=h=s;}else{h=s;w=Math.round(s*16/9);}out.width=w;out.height=h;if(!S.playing)drawFrame(S.start,true);}
+function audioCtx(){if(!S.ac){S.ac=new (window.AudioContext||window.webkitAudioContext)();S.dest=S.ac.createMediaStreamDestination();}return S.ac;}
+
+// ---------- beat analysis ----------
+async function analyze(buf){
+  const sr=buf.sampleRate,len=buf.length,hopN=Math.round(sr*S.hop);
+  let low;
+  try{const off=new OfflineAudioContext(1,len,sr);const s=off.createBufferSource();s.buffer=buf;const lp=off.createBiquadFilter();lp.type='lowpass';lp.frequency.value=160;lp.Q.value=0.7;s.connect(lp);lp.connect(off.destination);s.start();low=(await off.startRendering()).getChannelData(0);}catch(e){low=buf.getChannelData(0);}
+  const a=buf.getChannelData(0),b=buf.numberOfChannels>1?buf.getChannelData(1):a;
+  const n=Math.floor(len/hopN),eL=new Float32Array(n),eF=new Float32Array(n);
+  for(let i=0;i<n;i++){let sl=0,sf=0;const o=i*hopN;for(let j=0;j<hopN;j+=2){const x=low[o+j];sl+=x*x;const y=(a[o+j]+b[o+j])*0.5;sf+=y*y;}eL[i]=Math.log(1e-6+sl);eF[i]=Math.log(1e-6+sf);}
+  const env=new Float32Array(n);let mx=1e-9;
+  for(let i=1;i<n;i++){const v=0.7*Math.max(0,eL[i]-eL[i-1])+0.3*Math.max(0,eF[i]-eF[i-1]);env[i]=v;if(v>mx)mx=v;}
+  for(let i=0;i<n;i++)env[i]/=mx;
+  return env;
+}
+function pickBeats(){
+  const env=S.env;if(!env){drawTL();return;}
+  const n=env.length,k=1.0+ (1-val('sens'))*1.6,W=40,minGap=Math.round(0.2/S.hop);
+  let sum=0;const cs=new Float32Array(n+1);for(let i=0;i<n;i++){cs[i+1]=cs[i]+env[i];}
+  const beats=[],str=[];let last=-1e9;
+  for(let i=2;i<n-2;i++){
+    const lo=Math.max(0,i-W),hi=Math.min(n,i+W);const mean=(cs[hi]-cs[lo])/(hi-lo);
+    const v=env[i];if(v<mean*k+0.06)continue;
+    if(v<env[i-1]||v<env[i+1]||v<env[i-2]||v<env[i+2])continue;
+    if(i-last<minGap){if(beats.length&&v>str[str.length-1]){beats[beats.length-1]=i*S.hop;str[str.length-1]=v;last=i;}continue;}
+    beats.push(i*S.hop);str.push(v);last=i;
+  }
+  // strong = top 35%
+  const sorted=[...str].sort((x,y)=>y-x);const thr=sorted[Math.floor(sorted.length*0.35)]||1;
+  S.beats=beats;S.strong=str.map(v=>v>=thr);
+  // bpm
+  let bpm=0;if(beats.length>4){const d=[];for(let i=1;i<beats.length;i++)d.push(beats[i]-beats[i-1]);d.sort((x,y)=>x-y);let m=d[Math.floor(d.length/2)];while(m<0.33)m*=2;while(m>1)m/=2;bpm=Math.round(60/m);}
+  $('info').textContent=beats.length?`${beats.length} beats found${bpm?' · ~'+bpm+' BPM':''}`:'';
+  drawTL();
+}
+function songDur(){return S.buf?S.buf.duration:0;}
+function clipLen(){const d=songDur()-S.start;return S.len?Math.min(S.len,d):d;}
+function drawTL(){
+  const r=window.devicePixelRatio||1,w=tl.clientWidth||300,h=46;tl.width=w*r;tl.height=h*r;tctx.setTransform(r,0,0,r,0,0);
+  tctx.fillStyle='#151030';tctx.fillRect(0,0,w,h);
+  if(!S.env){tctx.fillStyle='#9a92c4';tctx.font='12px system-ui';tctx.fillText('Song timeline shows here',10,28);return;}
+  const d=songDur(),env=S.env,n=env.length;
+  tctx.fillStyle='rgba(51,240,255,.35)';
+  for(let x=0;x<w;x++){const i0=Math.floor(x/w*n),i1=Math.floor((x+1)/w*n);let m=0;for(let i=i0;i<i1;i++)if(env[i]>m)m=env[i];tctx.fillRect(x,h-m*(h-6),1,m*(h-6));}
+  const L=clipLen();tctx.fillStyle='rgba(255,200,61,.18)';tctx.fillRect(S.start/d*w,0,L/d*w,h);
+  S.beats.forEach((t,i)=>{tctx.fillStyle=S.strong[i]?'#ff3df2':'rgba(255,61,242,.45)';tctx.fillRect(t/d*w,0,1.5,h);});
+  tctx.fillStyle='#ffc83d';tctx.fillRect(S.start/d*w-1,0,2,h);
+  if(S.playing){const t=curT();tctx.fillStyle='#fff';tctx.fillRect(t/d*w,0,2,h);}
+}
+tl.addEventListener('pointerdown',e=>{if(!S.buf||S.playing)return;const r=tl.getBoundingClientRect();let t=(e.clientX-r.left)/r.width*songDur();
+  // snap to slightly before nearest beat
+  let best=null;for(const b of S.beats){if(best===null||Math.abs(b-t)<Math.abs(best-t))best=b;}if(best!==null&&Math.abs(best-t)<0.6)t=Math.max(0,best-0.05);
+  S.start=Math.max(0,Math.min(t,songDur()-1));drawTL();drawFrame(S.start,true);});
+window.addEventListener('resize',drawTL);
+
+// ---------- loading ----------
+async function loadSong(arrBuf,name){
+  status('Reading the song...');
+  const ac=audioCtx();
+  try{S.buf=await ac.decodeAudioData(arrBuf.slice(0));}catch(e){S.buf=null;status('Could not read that audio. Try an MP3, M4A or WAV.');return false;}
+  status('Finding beats...');await new Promise(r=>setTimeout(r,20));
+  S.env=await analyze(S.buf);S.start=0;pickBeats();
+  status(`${name}: ${S.beats.length} beats found. Tap Play preview.`);enable();return true;
+}
+$('aFile').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;$('aName').textContent=f.name;await loadSong(await f.arrayBuffer(),f.name);});
+$('sampleBtn').addEventListener('click',async()=>{try{const r=await fetch('sample-warp-drive-phonk.mp3');$('aName').textContent='Warp Drive Phonk (sample)';await loadSong(await r.arrayBuffer(),'Warp Drive Phonk');}catch(e){status('Could not load the sample beat.');}});
+let vFileObj=null;
+$('vFile').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;vFileObj=f;$('vName').textContent=f.name;S.vReady=false;S.demo=false;vid.src=URL.createObjectURL(f);vid.load();
+  vid.onloadeddata=()=>{S.vReady=true;status(S.buf?'Clip loaded. Tap Play preview.':'Clip loaded. Now pick a song, or use the clip\'s own sound.');drawFrame(S.start,true);enable();};
+  vid.onerror=()=>{status('This browser cannot play that clip. Try an MP4 from your camera roll.');S.demo=true;};});
+$('clipAudioBtn').addEventListener('click',async()=>{if(!vFileObj){status('Pick a clip first.');return;}$('aName').textContent='Clip sound: '+vFileObj.name;const ok=await loadSong(await vFileObj.arrayBuffer(),'Clip sound');if(!ok)status('That clip has no sound we can read. Pick a song instead.');});
+function enable(){const ok=!!S.buf;$('playBtn').disabled=!ok;$('recBtn').disabled=!ok;}
+
+// ---------- render ----------
+function curT(){return S.playing?S.start+(S.ac.currentTime-S.t0):S.start;}
+function beatAt(t){const B=S.beats;let lo=0,hi=B.length-1,i=-1;while(lo<=hi){const m=(lo+hi)>>1;if(B[m]<=t){i=m;lo=m+1;}else hi=m-1;}return i;}
+function hash(n){const x=Math.sin(n*127.1+S.seed*311.7)*43758.5453;return x-Math.floor(x);}
+// demo planet scene (when no clip)
+const demoStars=[...Array(220)].map((_,i)=>({x:hash(i),y:hash(i+500),z:0.3+hash(i+900)*0.7}));
+let demoPos=0;
+function drawDemo(W,H,dt,rate){
+  demoPos+=dt*rate;
+  ctx.fillStyle='#05030c';ctx.fillRect(0,0,W,H);
+  for(const s of demoStars){const y=((s.y+demoPos*0.08*s.z)%1)*H;const x=s.x*W;const r=s.z*2.2*(W/720);ctx.fillStyle=`rgba(236,232,255,${0.4+s.z*0.6})`;ctx.fillRect(x,y,r,r*(1+rate*2.5*s.z));}
+  const cx=W/2+Math.sin(demoPos*0.6)*W*0.12,cy=H*0.5+Math.cos(demoPos*0.45)*H*0.06,R=Math.min(W,H)*0.28;
+  const g=ctx.createRadialGradient(cx-R*0.35,cy-R*0.4,R*0.1,cx,cy,R);g.addColorStop(0,'#ffd36b');g.addColorStop(0.45,'#ff3df2');g.addColorStop(1,'#1a0633');
+  ctx.fillStyle=g;ctx.beginPath();ctx.arc(cx,cy,R,0,7);ctx.fill();
+  ctx.save();ctx.translate(cx,cy);ctx.rotate(-0.35+demoPos*0.1);ctx.scale(1,0.28);ctx.strokeStyle='rgba(51,240,255,.85)';ctx.lineWidth=R*0.09;ctx.beginPath();ctx.arc(0,0,R*1.55,0,7);ctx.stroke();ctx.restore();
+}
+let lastNow=0;
+function drawFrame(t,still){
+  const W=out.width,H=out.height,now=performance.now(),dt=lastNow?Math.min(0.1,(now-lastNow)/1000):0;lastNow=now;
+  const i=beatAt(t),b0=i>=0?S.beats[i]:-10,since=t-b0,strong=i>=0&&S.strong[i];
+  // ramp: slow just after a ramp beat, accelerating into the next one
+  const ev=S.every;let ri=i;while(ri>=0&&(ri%ev)!==0)ri--;const rb0=ri>=0?S.beats[ri]:0;const rb1=S.beats[ri+ev]!==undefined?S.beats[ri+ev]:rb0+2;
+  const u=Math.max(0,Math.min(1,(t-rb0)/Math.max(0.15,rb1-rb0)));const ra=val('ramp');
+  const slow=1-0.72*ra,fast=1+2.2*ra;let rate=still?1:slow+(fast-slow)*Math.pow(u,2.2);
+  const fastness=Math.max(0,(rate-1)/2.2);
+  // video rate
+  if(!S.demo&&S.vReady&&S.playing){const q=Math.round(rate*20)/20;if(Math.abs(q-S.lastRate)>0.04&&now-S.prevRateSet>60){try{vid.playbackRate=Math.max(0.25,Math.min(4,q));}catch(e){}S.lastRate=q;S.prevRateSet=now;}}
+  const punch=Math.exp(-since*9),z=1+val('zoom')*0.22*punch*(strong?1.3:0.8);
+  const sh=val('shake')*Math.exp(-since*11)*(strong?1:0.55)*Math.min(W,H)*0.035;
+  const ox=(hash(Math.floor(t*60))-0.5)*2*sh,oy=(hash(Math.floor(t*60)+77)-0.5)*2*sh,rot=(hash(Math.floor(t*60)+33)-0.5)*0.02*val('shake')*Math.exp(-since*11);
+  const g=$('grade').value;
+  ctx.save();
+  const tr=val('trail')*0.75*fastness;ctx.globalAlpha=still?1:1-Math.min(0.7,tr);
+  ctx.translate(W/2+ox,H/2+oy);ctx.rotate(rot);ctx.scale(z,z);ctx.translate(-W/2,-H/2);
+  if(g!=='none')ctx.filter=g;
+  if(S.demo||!S.vReady){ctx.filter='none';drawDemo(W,H,still?0:dt,rate);}
+  else{const vw=vid.videoWidth,vh=vid.videoHeight,s=Math.max(W/vw,H/vh);ctx.drawImage(vid,(W-vw*s)/2,(H-vh*s)/2,vw*s,vh*s);}
+  ctx.restore();ctx.filter='none';
+  // colour split on hits
+  const sp=val('split')*Math.exp(-since*10)*(strong?1:0.5)*W*0.012;
+  if(sp>0.6&&!still){ctx.save();ctx.globalCompositeOperation='lighter';ctx.globalAlpha=0.28;ctx.drawImage(out,sp,0,W,H,0,0,W,H);ctx.drawImage(out,0,0,W,H,sp,0,W,H);ctx.restore();}
+  // flash on strong hits
+  const fl=val('flash')*Math.exp(-since*16)*(strong?1:0);
+  if(fl>0.01&&!still){ctx.fillStyle=`rgba(255,255,255,${Math.min(0.85,fl)})`;ctx.fillRect(0,0,W,H);}
+  // vignette
+  const vg=ctx.createRadialGradient(W/2,H/2,Math.min(W,H)*0.35,W/2,H/2,Math.max(W,H)*0.75);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.45)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+}
+function loop(){
+  if(!S.playing)return;
+  const t=curT(),end=S.start+clipLen();
+  if(t>=end||performance.now()-S.wall0>(clipLen()+0.6)*1000){stop();return;}
+  drawFrame(t,false);drawTL();
+  S.raf=requestAnimationFrame(loop);
+}
+async function start(record){
+  if(!S.buf)return;const ac=audioCtx();if(ac.state==='suspended')await ac.resume();
+  S.seed=Math.floor(Math.random()*1000);
+  const src=ac.createBufferSource();src.buffer=S.buf;src.connect(ac.destination);src.connect(S.dest);S.src=src;
+  if(!S.demo&&S.vReady){vid.currentTime=0;vid.playbackRate=1;S.lastRate=1;try{await vid.play();}catch(e){}}
+  S.playing=true;lastNow=0;demoPos=0;
+  S.t0=ac.currentTime+0.05;S.wall0=performance.now()+50;src.start(S.t0,S.start,clipLen()+0.1);
+  $('playBtn').textContent='Stop';
+  if(record)startRec();
+  loop();
+}
+function stop(){
+  if(!S.playing)return;S.playing=false;cancelAnimationFrame(S.raf);
+  try{S.src.stop();}catch(e){}try{vid.pause();}catch(e){}
+  $('playBtn').textContent='Play preview';
+  if(S.recording)stopRec();
+  drawTL();
+}
+$('playBtn').addEventListener('click',()=>{if(S.playing)stop();else start(false);});
+
+// ---------- record ----------
+function pickMime(){if(typeof MediaRecorder==='undefined')return null;const o=['video/mp4;codecs=avc1.42E01E,mp4a.40.2','video/mp4;codecs=avc1,mp4a.40.2','video/mp4','video/webm;codecs=vp9,opus','video/webm;codecs=vp8,opus','video/webm'];for(const m of o)if(MediaRecorder.isTypeSupported(m))return m;return null;}
+let rec=null,chunks=[];
+function startRec(){
+  const mime=pickMime();if(!mime||!out.captureStream){status('This browser cannot record the canvas. Try Chrome.');return;}
+  const st=new MediaStream([...out.captureStream(S.res>720?30:60).getVideoTracks(),...S.dest.stream.getAudioTracks()]);
+  chunks=[];try{rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:S.res>720?14e6:9e6,audioBitsPerSecond:192000});}catch(e){try{rec=new MediaRecorder(st);}catch(e2){status('Recording failed to start. Try Chrome.');return;}}
+  rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  rec.onstop=()=>{const type=rec.mimeType||mime;const blob=new Blob(chunks,{type});const ext=type.includes('mp4')?'mp4':'webm';const url=URL.createObjectURL(blob);
+    $('result').innerHTML=`<video class="result" controls playsinline src="${url}"></video><a class="dl" download="velocity-edit.${ext}" href="${url}">Save video (${(blob.size/1048576).toFixed(1)} MB ${ext.toUpperCase()})</a>`;
+    status('Done. Tap Save video, then post it.');$('recBtn').disabled=false;$('recBtn').classList.remove('recording');$('recBtn').textContent='Record video';S.recording=false;};
+  rec.start(250);S.recording=true;$('recBtn').classList.add('recording');$('recBtn').textContent='Recording...';$('recBtn').disabled=true;status('Recording. Keep this screen open until it finishes.');
+}
+function stopRec(){try{rec&&rec.state!=='inactive'&&rec.stop();}catch(e){}}
+$('recBtn').addEventListener('click',()=>{if(S.playing)stop();setTimeout(()=>start(true),80);});
+sizeCanvas();drawTL();
+window.__velocity=S;
+})();
+</script>
+</body></html>

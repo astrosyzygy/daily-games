@@ -199,3 +199,5 @@ body:has(#s-game.on) #mute{top:auto;bottom:max(30px,calc(env(safe-area-inset-bot
 .srv-main{font-family:"Unbounded";font-weight:700;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--sc)}
 .srv-sub{color:var(--mute);overflow:hidden;text-overflow:ellipsis}
 .srv-sub:not(:empty)::before{content:"\00b7";margin-right:8px;color:var(--line)}
+
+.srv-wrap{display:flex;justify-content:center;margin-top:16px}.srv-wrap .srv{margin:0}

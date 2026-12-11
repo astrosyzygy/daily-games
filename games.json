@@ -8,15 +8,6 @@
    "maker": "PJ",
    "date": "2026-12-11",
    "thumb": "assets/quiz-clash.jpg"
-  },
-  {
-   "id": "star-drift",
-   "title": "Star Drift",
-   "blurb": "Drag to fly, weapons auto-fire. Survive the waves and take down a boss every 5 waves.",
-   "genre": "Space shooter",
-   "maker": "PJ",
-   "date": "2026-12-08",
-   "thumb": "assets/star-drift.jpg"
   }
  ],
  "links": [

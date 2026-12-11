@@ -254,13 +254,14 @@ function drawFrame(t,still){
 function loop(){
   if(!S.playing)return;
   const t=curT(),end=S.start+clipLen();
-  if(t>=end||performance.now()-S.wall0>(clipLen()+0.6)*1000){stop();return;}
+  if(t>=end||performance.now()-S.wall0>(clipLen()+0.15)*1000){stop();return;}
   drawFrame(t,false);drawTL();
   S.raf=requestAnimationFrame(loop);
 }
 async function start(record){
   if(!S.buf)return;const ac=audioCtx();if(ac.state==='suspended')await ac.resume();
   S.seed=Math.floor(Math.random()*1000);
+  if(record&&S.len&&songDur()-S.start<S.len){S.start=Math.max(0,songDur()-S.len);drawTL();}
   const src=ac.createBufferSource();src.buffer=S.buf;src.connect(ac.destination);src.connect(S.dest);S.src=src;
   if(!S.demo&&S.vReady){vid.currentTime=0;vid.playbackRate=1;S.lastRate=1;try{await vid.play();}catch(e){}}
   S.playing=true;lastNow=0;demoPos=0;
@@ -270,7 +271,7 @@ async function start(record){
   loop();
 }
 function stop(){
-  if(!S.playing)return;S.playing=false;cancelAnimationFrame(S.raf);
+  clearTimeout(S.recTimer);if(!S.playing)return;S.playing=false;cancelAnimationFrame(S.raf);
   try{S.src.stop();}catch(e){}try{vid.pause();}catch(e){}
   $('playBtn').textContent='Play preview';
   if(S.recording)stopRec();
@@ -286,15 +287,115 @@ function startRec(){
   const st=new MediaStream([...out.captureStream(S.res>720?30:60).getVideoTracks(),...S.dest.stream.getAudioTracks()]);
   chunks=[];try{rec=new MediaRecorder(st,{mimeType:mime,videoBitsPerSecond:S.res>720?14e6:9e6,audioBitsPerSecond:192000});}catch(e){try{rec=new MediaRecorder(st);}catch(e2){status('Recording failed to start. Try Chrome.');return;}}
   rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
-  rec.onstop=()=>{const type=rec.mimeType||mime;const blob=new Blob(chunks,{type});const ext=type.includes('mp4')?'mp4':'webm';const url=URL.createObjectURL(blob);
-    $('result').innerHTML=`<video class="result" controls playsinline src="${url}"></video><a class="dl" download="velocity-edit.${ext}" href="${url}">Save video (${(blob.size/1048576).toFixed(1)} MB ${ext.toUpperCase()})</a>`;
-    status('Done. Tap Save video, then post it.');$('recBtn').disabled=false;$('recBtn').classList.remove('recording');$('recBtn').textContent='Record video';S.recording=false;};
-  rec.start(250);S.recording=true;$('recBtn').classList.add('recording');$('recBtn').textContent='Recording...';$('recBtn').disabled=true;status('Recording. Keep this screen open until it finishes.');
+  rec.onstop=()=>{const type=rec.mimeType||mime;SaveKit.fix(new Blob(chunks,{type}),rec).then(blob=>{const ext=type.includes('mp4')?'mp4':'webm';const url=URL.createObjectURL(blob);
+    $('result').innerHTML=`<video class="result" controls playsinline src="${url}"></video>`;SaveKit.show(blob,'velocity-edit-'+new Date().toISOString().slice(0,19).replace(/[-:T]/g,'')+'.'+ext,$('result'),false);
+    status('Done. Tap Save video, then post it.');$('recBtn').disabled=false;$('recBtn').classList.remove('recording');$('recBtn').textContent='Record video';S.recording=false;});};
+  rec.start(250);clearTimeout(S.recTimer);S.recTimer=setTimeout(()=>{if(S.playing)stop();},Math.round((clipLen()+0.05)*1000));S.recording=true;$('recBtn').classList.add('recording');$('recBtn').textContent='Recording...';$('recBtn').disabled=true;status('Recording. Keep this screen open until it finishes.');
 }
 function stopRec(){try{rec&&rec.state!=='inactive'&&rec.stop();}catch(e){}}
 $('recBtn').addEventListener('click',()=>{if(S.playing)stop();setTimeout(()=>start(true),80);});
 sizeCanvas();drawTL();
 window.__velocity=S;
+})();
+</script>
+<script>
+/* SaveKit: reliable save on Android (share sheet → Gallery/TikTok/CapCut/Drive) + download fallback */
+(function(){
+  function css(){if(document.getElementById('skCss'))return;var s=document.createElement('style');s.id='skCss';
+  s.textContent='.sk{box-sizing:border-box;margin:14px 0;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);max-width:100%}'+
+  '.sk *{box-sizing:border-box}.sk video{display:block;width:100%;max-height:60vh;border-radius:12px;background:#000;margin-bottom:12px}'+
+  '.sk .skMain{display:block;width:100%;padding:16px 18px;border:0;border-radius:14px;font:800 18px/1.2 inherit;font-family:inherit;color:#111;background:linear-gradient(90deg,#ffd23f,#ff9f43);cursor:pointer;letter-spacing:.3px}'+
+  '.sk .skAlt{display:block;width:100%;margin-top:10px;padding:12px 16px;border-radius:12px;font:700 15px/1.2 inherit;font-family:inherit;color:inherit;background:transparent;border:1px solid rgba(255,255,255,.3);cursor:pointer}'+
+  '.sk .skMsg{margin:10px 0 0;font-size:14px;line-height:1.45;opacity:.9}.sk .skHint{margin:8px 0 0;font-size:13px;line-height:1.45;opacity:.7}';
+  document.head.appendChild(s);}
+  function dl(blob,name,msg){var u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.rel='noopener';a.style.display='none';document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},60000);
+    if(msg)msg.textContent='Downloading '+name+'. Look in Files → Downloads (or Chrome ⋮ → Downloads).';}
+  window.SaveKit={show:function(blob,name,after,withPreview){
+    css();var type=(blob.type||'').split(';')[0]||(/\.mp4$/.test(name)?'video/mp4':'video/webm');
+    var box=document.getElementById('saveKit');if(box)box.remove();
+    box=document.createElement('div');box.id='saveKit';box.className='sk';
+    var canShare=false,file=null;try{file=new File([blob],name,{type:type});canShare=!!(navigator.canShare&&navigator.canShare({files:[file]}))}catch(e){}
+    if(withPreview){var v=document.createElement('video');v.controls=true;v.playsInline=true;v.setAttribute('playsinline','');v.src=URL.createObjectURL(blob);box.appendChild(v);}
+    var b=document.createElement('button');b.type='button';b.className='skMain';b.textContent=canShare?'Save / Share video':'Save video';box.appendChild(b);
+    var b2=document.createElement('button');b2.type='button';b2.className='skAlt';b2.textContent='Download file instead';box.appendChild(b2);
+    var msg=document.createElement('p');msg.className='skMsg';msg.textContent=canShare?'Tap Save / Share, then pick Photos/Gallery, TikTok, CapCut or Drive.':'Tap Save video. It goes to your Downloads folder.';box.appendChild(msg);
+    var h=document.createElement('p');h.className='skHint';h.textContent='If nothing saves, open this page in Chrome, or long-press the video → Download.';box.appendChild(h);
+    b.onclick=function(){if(canShare){navigator.share({files:[file],title:name}).then(function(){msg.textContent='Shared. If you picked Photos/Gallery it\'s saved there.'}).catch(function(e){if(e&&e.name==='AbortError')return;dl(blob,name,msg)})}else dl(blob,name,msg)};
+    b2.onclick=function(){dl(blob,name,msg)};
+    if(after&&after.parentNode)after.parentNode.insertBefore(box,after.nextSibling);else document.body.appendChild(box);
+    window.__saveKit={name:name,type:type,size:blob.size,canShare:canShare};
+    try{box.scrollIntoView({behavior:'smooth',block:'center'})}catch(e){}
+    return box;}};
+})();
+</script>
+<script>
+/* SaveKit.fix: Chrome's MediaRecorder writes fragmented MP4 whose header says the length of the FIRST fragment only (~1s), and WebM with no duration at all. Phones/galleries then show or play ~1s. This rewrites the header durations from the real content. */
+(function(){
+  var P=MediaRecorder&&MediaRecorder.prototype;
+  if(P&&!P.__skPatched){P.__skPatched=1;var s0=P.start,s1=P.stop;P.start=function(){this.__skT0=performance.now();return s0.apply(this,arguments)};P.stop=function(){if(!this.__skT1)this.__skT1=performance.now();return s1.apply(this,arguments)};}
+  function u32(d,o){return d.getUint32(o)}
+  function u64(d,o){return d.getUint32(o)*4294967296+d.getUint32(o+4)}
+  function w64(d,o,v){d.setUint32(o,Math.floor(v/4294967296));d.setUint32(o+4,v>>>0)}
+  function boxes(d,o,e){var r=[];while(o+8<=e){var s=u32(d,o),t=String.fromCharCode(d.getUint8(o+4),d.getUint8(o+5),d.getUint8(o+6),d.getUint8(o+7));if(s===1)s=u64(d,o+8);else if(s===0)s=e-o;if(s<8||o+s>e)break;r.push({o:o,s:s,t:t});o+=s}return r}
+  function kid(d,b,t){var r=boxes(d,b.o+8,b.o+b.s);for(var i=0;i<r.length;i++)if(r[i].t===t)return r[i];return null}
+  function kids(d,b,t){return boxes(d,b.o+8,b.o+b.s).filter(function(x){return x.t===t})}
+  function fixMp4(buf){
+    var d=new DataView(buf),top=boxes(d,0,buf.byteLength),moov=null,i;
+    for(i=0;i<top.length;i++)if(top[i].t==='moov')moov=top[i];
+    if(!moov)return null;
+    var mvex=kid(d,moov,'mvex');if(!mvex||kid(d,mvex,'mehd'))return null; // not fragmented or already fixed
+    var trex={};kids(d,mvex,'trex').forEach(function(b){trex[u32(d,b.o+12)]=u32(d,b.o+20)});
+    var traks={};kids(d,moov,'trak').forEach(function(t){var th=kid(d,t,'tkhd'),md=kid(d,t,'mdia'),mh=md&&kid(d,md,'mdhd');if(!th||!mh)return;var v=d.getUint8(th.o+8),id=u32(d,th.o+8+(v?20:12));var mv=d.getUint8(mh.o+8);traks[id]={th:th,tv:v,mh:mh,mv:mv,ts:u32(d,mh.o+(mv?28:20)),end:0}});
+    var baseAbs=[];
+    top.forEach(function(m){if(m.t!=='moof')return;kids(d,m,'traf').forEach(function(tf){
+      var h=kid(d,tf,'tfhd');if(!h)return;var fl=u32(d,h.o+8)&0xffffff,id=u32(d,h.o+12),p=h.o+16;
+      if(fl&1){baseAbs.push(p);p+=8}if(fl&2)p+=4;var dd=(fl&8)?u32(d,p):(trex[id]||0);
+      var t0=0,dt=kid(d,tf,'tfdt');if(dt)t0=d.getUint8(dt.o+8)?u64(d,dt.o+12):u32(d,dt.o+12);
+      var sum=0;kids(d,tf,'trun').forEach(function(tr){var f=u32(d,tr.o+8)&0xffffff,n=u32(d,tr.o+12),q=tr.o+16;if(f&1)q+=4;if(f&4)q+=4;
+        var per=((f&0x100)?4:0)+((f&0x200)?4:0)+((f&0x400)?4:0)+((f&0x800)?4:0);
+        for(var k=0;k<n;k++){sum+=(f&0x100)?u32(d,q):dd;q+=per}});
+      var T=traks[id];if(T)T.end=Math.max(T.end,t0+sum)})});
+    var mvhd=kid(d,moov,'mvhd');if(!mvhd)return null;var vv=d.getUint8(mvhd.o+8),mts=u32(d,mvhd.o+(vv?28:20)),movie=0;
+    Object.keys(traks).forEach(function(id){var T=traks[id];if(!T.end||!T.ts)return;var dur=T.end/T.ts;movie=Math.max(movie,dur);
+      if(T.mv)w64(d,T.mh.o+32,T.end);else d.setUint32(T.mh.o+24,T.end>>>0);
+      var tm=Math.round(dur*mts);if(T.tv)w64(d,T.th.o+36,tm);else d.setUint32(T.th.o+28,tm>>>0)});
+    if(!movie)return null;var mm=Math.round(movie*mts);
+    if(vv)w64(d,mvhd.o+32,mm);else d.setUint32(mvhd.o+24,mm>>>0);
+    // insert mehd (v1) at the start of mvex, grow mvex + moov sizes
+    var mehd=new Uint8Array(20),md=new DataView(mehd.buffer);md.setUint32(0,20);mehd.set([109,101,104,100],4);md.setUint32(8,0x01000000);w64(md,12,mm);
+    d.setUint32(mvex.o,u32(d,mvex.o)+20);d.setUint32(moov.o,u32(d,moov.o)+20);
+    baseAbs.forEach(function(p){w64(d,p,u64(d,p)+20)});
+    var at=mvex.o+8,src=new Uint8Array(buf),out=new Uint8Array(buf.byteLength+20);
+    out.set(src.subarray(0,at),0);out.set(mehd,at);out.set(src.subarray(at),at+20);
+    return {buf:out.buffer,dur:movie};
+  }
+  // ---- WebM ----
+  function vint(a,o){var b=a[o],l=1,m=0x80;while(l<=8&&!(b&m)){m>>=1;l++}if(l>8)return null;var v=b&(m-1),unk=(v===m-1);for(var i=1;i<l;i++){v=v*256+a[o+i];if(a[o+i]!==255)unk=false}return {v:v,l:l,unk:unk}}
+  function idAt(a,o){var b=a[o],l=b&0x80?1:b&0x40?2:b&0x20?3:4,v=0;for(var i=0;i<l;i++)v=v*256+a[o+i];return {v:v,l:l}}
+  function size8(v){var r=new Uint8Array(8);r[0]=1;for(var i=7;i>=1;i--){r[i]=v%256;v=Math.floor(v/256)}return r}
+  function fixWebm(buf,ms){
+    var a=new Uint8Array(buf),o=0,id=idAt(a,0);if(id.v!==0x1A45DFA3)return null;var sz=vint(a,id.l);o=id.l+sz.l+sz.v;
+    var sid=idAt(a,o);if(sid.v!==0x18538067)return null;var segSzO=o+sid.l,ss=vint(a,segSzO),p=segSzO+ss.l;
+    var guard=0;while(p<a.length&&guard++<64){var e=idAt(a,p),es=vint(a,p+e.l);if(!es)return null;
+      if(e.v===0x1549A966){var body=p+e.l+es.l,end=body+es.v,q=body,scale=1e6;
+        while(q<end){var c=idAt(a,q),cs=vint(a,q+c.l),cb=q+c.l+cs.l;
+          if(c.v===0x4489)return null; // already has duration
+          if(c.v===0x2AD7B1){scale=0;for(var k=0;k<cs.v;k++)scale=scale*256+a[cb+k]}q=cb+cs.v}
+        var dur=new Uint8Array(11),dv=new DataView(dur.buffer);dur.set([0x44,0x89,0x88]);dv.setFloat64(3,ms*1e6/scale);
+        var newInfoSize=size8(es.v+11),parts=[a.subarray(0,segSzO)];
+        if(ss.unk)parts.push(a.subarray(segSzO,segSzO+ss.l));else parts.push(size8(ss.v-es.l+8+11));
+        parts.push(a.subarray(segSzO+ss.l,p+e.l),newInfoSize,dur,a.subarray(body));
+        var n=0;parts.forEach(function(x){n+=x.length});var out=new Uint8Array(n),w=0;parts.forEach(function(x){out.set(x,w);w+=x.length});
+        return {buf:out.buffer,dur:ms/1000}}
+      if(es.unk)return null;p+=e.l+es.l+es.v}
+    return null}
+  window.SaveKit=window.SaveKit||{};
+  window.SaveKit.fix=function(blob,rec){
+    var type=blob.type||'',ms=rec&&rec.__skT0?((rec.__skT1||performance.now())-rec.__skT0):0;
+    return blob.arrayBuffer().then(function(buf){var r=null;
+      try{if(/mp4/.test(type))r=fixMp4(buf);else if(/webm/.test(type)&&ms>0)r=fixWebm(buf,ms)}catch(e){r=null}
+      window.__skFix={type:type,fixed:!!r,dur:r&&r.dur,wallMs:ms,size:blob.size};
+      return r?new Blob([r.buf],{type:type}):blob}).catch(function(){return blob})};
 })();
 </script>
 </body></html>

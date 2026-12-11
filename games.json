@@ -12,6 +12,22 @@
   ],
   "links": [
     {
+      "title": "Velocity Edit Maker",
+      "blurb": "Drop in a clip and a song. It finds the beats and adds speed ramps, zoom punches, shake and flashes on every hit. Record it and save it to your phone.",
+      "url": "tools/velocity-edit/",
+      "thumb": "assets/velocity-edit.jpg",
+      "badge": "NEW",
+      "cta": "Make an edit"
+    },
+    {
+      "title": "Glow + Stars Overlay",
+      "blurb": "Add layered stars, glitter and a neon glow outline that pulses to your video's beat. Record it and save it to your phone.",
+      "url": "tools/glow-stars/",
+      "thumb": "assets/glow-stars.jpg",
+      "badge": "NEW",
+      "cta": "Add glow"
+    },
+    {
       "title": "Astrosyzygy VFX",
       "blurb": "Type two topics, pick a planet and a zodiac sky, and get a 10-second cute-then-chaos space video synced to the beat. Record it and save it to your phone.",
       "url": "tools/astrosyzygy-vfx/",

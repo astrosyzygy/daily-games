@@ -1,63 +1,63 @@
 {
-  "games": [
-    {
-      "id": "star-drift",
-      "title": "Star Drift",
-      "blurb": "Drag to fly, weapons auto-fire. Survive the waves and take down a boss every 5 waves.",
-      "genre": "Space shooter",
-      "maker": "PJ",
-      "date": "2026-12-08",
-      "thumb": "assets/star-drift.jpg"
-    }
-  ],
-  "links": [
-    {
-      "title": "Velocity Edit Maker",
-      "blurb": "Drop in a clip and a song. It finds the beats and adds speed ramps, zoom punches, shake and flashes on every hit. Record it and save it to your phone.",
-      "url": "tools/velocity-edit/",
-      "thumb": "assets/velocity-edit.jpg",
-      "badge": "NEW",
-      "cta": "Make an edit"
-    },
-    {
-      "title": "Glow + Stars Overlay",
-      "blurb": "Add layered stars, glitter and a neon glow outline that pulses to your video's beat. Record it and save it to your phone.",
-      "url": "tools/glow-stars/",
-      "thumb": "assets/glow-stars.jpg",
-      "badge": "NEW",
-      "cta": "Add glow"
-    },
-    {
-      "title": "Astrosyzygy VFX",
-      "blurb": "Type two topics, pick a planet and a zodiac sky, and get a 10-second cute-then-chaos space video synced to the beat. Record it and save it to your phone.",
-      "url": "tools/astrosyzygy-vfx/",
-      "thumb": "assets/astrosyzygy-vfx.jpg",
-      "badge": "NEW",
-      "cta": "Make a video"
-    },
-    {
-      "title": "Contrast Video Maker",
-      "blurb": "Make a 10-second \"what people picture vs what it actually is\" meme video with planet characters, effects and music, then record it and save it to your phone.",
-      "url": "tools/contrast-video-maker/",
-      "thumb": "assets/contrast-video-maker.jpg",
-      "badge": "NEW",
-      "cta": "Make a video"
-    },
-    {
-      "title": "Live 3D Solar System",
-      "blurb": "Every planet where it is right now, in real time. Plus space news, launches and tonight's sky.",
-      "url": "https://astrosyzygy.github.io/live-solar-system/",
-      "thumb": "assets/solar-system.jpg",
-      "badge": "LIVE",
-      "cta": "Explore"
-    },
-    {
-      "title": "Free Ebooks & Guides",
-      "blurb": "Free recipe ebooks and guides: Christmas cookies, air fryer, meal prep, viral recipes and a New Year money reset.",
-      "url": "https://astrosyzygy.github.io/free-guides/",
-      "thumb": "assets/free-guides.jpg",
-      "badge": "FREE",
-      "cta": "Get the guides"
-    }
-  ]
+ "games": [
+  {
+   "id": "star-drift",
+   "title": "Star Drift",
+   "blurb": "Drag to fly, weapons auto-fire. Survive the waves and take down a boss every 5 waves.",
+   "genre": "Space shooter",
+   "maker": "PJ",
+   "date": "2026-12-08",
+   "thumb": "assets/star-drift.jpg"
+  }
+ ],
+ "links": [
+  {
+   "title": "Velocity Edit Maker",
+   "blurb": "Drop in a clip and a song. It finds the beats and adds speed ramps, zoom punches, shake and flashes on every hit. Record it and save it to your phone.",
+   "url": "tools/velocity-edit/",
+   "thumb": "assets/velocity-edit.jpg",
+   "badge": "NEW",
+   "cta": "Make an edit"
+  },
+  {
+   "title": "Glow + Stars Overlay",
+   "blurb": "Add layered stars, glitter and a neon glow outline that pulses to your video's beat. Record it and save it to your phone.",
+   "url": "tools/glow-stars/",
+   "thumb": "assets/glow-stars.jpg",
+   "badge": "NEW",
+   "cta": "Add glow"
+  },
+  {
+   "title": "Astrosyzygy VFX",
+   "blurb": "Type two topics, pick a planet and a zodiac sky, and get a 10-second cute-then-chaos space video synced to the beat. Record it and save it to your phone.",
+   "url": "tools/astrosyzygy-vfx/",
+   "thumb": "assets/astrosyzygy-vfx.jpg",
+   "badge": "NEW",
+   "cta": "Make a video"
+  },
+  {
+   "title": "Contrast Video Maker",
+   "blurb": "Make a 10-second \"what people picture vs what it actually is\" meme video with planet characters, effects and music, then record it and save it to your phone.",
+   "url": "tools/contrast-video-maker/",
+   "thumb": "assets/contrast-video-maker.jpg",
+   "badge": "NEW",
+   "cta": "Make a video"
+  },
+  {
+   "title": "Live 3D Solar System",
+   "blurb": "Every planet where it is right now, in real time. Plus space news, launches and tonight's sky.",
+   "url": "https://astrosyzygy.github.io/live-solar-system/",
+   "thumb": "assets/solar-system.jpg",
+   "badge": "LIVE",
+   "cta": "Explore"
+  },
+  {
+   "title": "Space Video Guide",
+   "blurb": "Free step-by-step guide to making space edits in CapCut: planet drops, clone splits and beat-synced cuts, all on your phone.",
+   "url": "https://astrosyzygy.github.io/free-guides/space-edit-capcut/",
+   "thumb": "assets/space-video-guide.jpg",
+   "badge": "FREE",
+   "cta": "Get the guide"
+  }
+ ]
 }

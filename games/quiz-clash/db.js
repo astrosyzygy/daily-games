@@ -51,7 +51,8 @@
         const v = r.snapshot.val(); return { committed: r.committed && v !== null, value: v };
       },
       onDisconnectRemove: p => R(p).onDisconnect().remove(),
-      cancelOnDisconnect: p => R(p).onDisconnect().cancel()
+      cancelOnDisconnect: p => R(p).onDisconnect().cancel(),
+      onConnected(cb) { const r = db.ref('.info/connected'); const h = s => cb(s.val() === true); r.on('value', h); return () => r.off('value', h); }
     };
   }
 
@@ -92,7 +93,12 @@
         return { committed: false, value: null };
       },
       onDisconnectRemove: p => post('ondc', { cid, p: full(p) }),
-      cancelOnDisconnect: p => post('ondc', { cid, p: full(p), cancel: true })
+      cancelOnDisconnect: p => post('ondc', { cid, p: full(p), cancel: true }),
+      onConnected(cb) {
+        const st = () => cb(!!es && es.readyState === 1);
+        es.addEventListener('open', st); es.addEventListener('error', st); st();
+        return () => { es.removeEventListener('open', st); es.removeEventListener('error', st); };
+      }
     };
   }
 

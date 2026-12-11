@@ -181,12 +181,36 @@
   /* ---------------- online init ---------------- */
   const DB = window.QDB; let online = false, uid = null;
   const onlineReady = (async () => {
-    if (!DB) return false;
+    if (!DB) { startStatus(); return false; }
     try { uid = await DB.init(); online = true; } catch (e) { online = false; }
-    $('#netNote').textContent = online ? '' : 'Live matchmaking is offline right now. You\u2019ll battle a bot.';
+    $('#netNote').textContent = '';
+    startStatus();
     return online;
   })();
-  $('#netNote').textContent = 'Connecting\u2026';
+  $('#netNote').textContent = '';
+
+  /* ---------------- server status pill (home) ---------------- */
+  function setStatus(state, main, sub) {
+    const el = $('#srv'); if (!el) return;
+    el.dataset.s = state; el.querySelector('.srv-main').textContent = main; el.querySelector('.srv-sub').textContent = sub || '';
+  }
+  function startStatus() {
+    if (!online) { setStatus('off', 'Offline', 'bot matches only'); return; }
+    let conn = true, waiting = 0, everOn = false;
+    const paint = () => {
+      if (!conn) { setStatus(everOn ? 'wait' : 'off', everOn ? 'Reconnecting\u2026' : 'Offline', everOn ? '' : 'bot matches only'); return; }
+      everOn = true;
+      setStatus('on', 'Servers online', waiting === 1 ? '1 player searching' : waiting > 1 ? waiting + ' players searching' : 'queue open');
+    };
+    try { DB.onConnected(c => { conn = c; paint(); }); } catch (e) { }
+    try {
+      DB.on('queue', v => {
+        let n = 0; if (v && typeof v === 'object') for (const k in v) { const e = v[k]; if (k !== uid && e && !e.m) n++; }
+        waiting = n; paint();
+      });
+    } catch (e) { }
+    paint();
+  }
 
   /* ---------------- matchmaking ---------------- */
   let search = null; // {cancel()}
